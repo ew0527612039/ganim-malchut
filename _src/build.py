@@ -19,7 +19,7 @@ FAQ = [
   ("איך נרשמים?", "ממלאים את טופס ההרשמה באתר עם פרטי הילדה וההורים. אחרי השליחה מגיע מייל עם קישור להשלמת הפרטים ולבדיקת מצב הבקשה."),
   ("מתי נדע לאיזה גן שובצנו?", "אחרי השלמת הפרטים המשרד משבץ לגן המתאים ושולח אישור במייל. בכל רגע אפשר לבדוק את מצב הבקשה בקישור האישי."),
 ]
-VALUES = [("צוות מסור", "גננות שיראתן קודמת לחוכמתן, בהדרכה פדגוגית צמודה."),
+VALUES = [("צוות מסור", "גננות מסורות ומקצועיות, בהדרכה פדגוגית צמודה."),
           ("התנסות ומשחק", "מרכזי למידה, פינות סוציו־דרמטיות מאובזרות, משחקי תנועה ומשחקים דידקטיים."),
           ("חוויה ושמחה", "פעילות חברתית ענפה: ריתמיקה, מסיבות וחוויות מיוחדות.")]
 CSS = """:root{--ink:#0A1322;--mute:#55627A;--paper:#F4F3EE;--berry:#C92A62;--berryL:#FBE4EC;--line:rgba(10,19,34,.10)}
@@ -81,7 +81,7 @@ def page(c):
             {"@type": "ListItem", "position": 1, "name": "גני מלכות", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": f"גנים {c['in']}", "item": url}]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
-    maon = (f'<section><div class="note"><h2>יש לכם גם פעוט?</h2><p>מעונות מלכות פועלים גם {c["in"]}, לגיל 3 חודשים עד 3. ההרשמה למעון נעשית באתר המעונות.</p><a class="btn g" href="https://maonmalchut.com" rel="noopener">לאתר מעונות מלכות</a></div></section>'
+    maon = (f'<section><div class="note"><h2>יש במשפחה גם פעוט?</h2><p>מעונות מלכות פועלים גם {c["in"]}, לגיל 3 חודשים עד 3. ההרשמה למעון נעשית באתר המעונות.</p><a class="btn g" href="https://maonmalchut.com" rel="noopener">לאתר מעונות מלכות</a></div></section>'
             if c["maon"] else
             '<section><div class="note"><h2>מחפשים מעון לפעוט?</h2><p>מעונות מלכות מקבלים פעוטות מגיל 3 חודשים עד 3. ההרשמה למעון נעשית באתר המעונות.</p><a class="btn g" href="https://maonmalchut.com" rel="noopener">לאתר מעונות מלכות</a></div></section>')
     return f"""<!DOCTYPE html>
@@ -150,7 +150,7 @@ def phones_page():
         t = "".join(f'<div class="tl"><a class="tel" href="tel:{d}" dir="ltr">{e(v)}</a>' + (f'<small>{e(x)}</small>' if x else "") + '</div>' for v, d, x in tels)
         m = f'<div><a href="mailto:{mail}" dir="ltr">{mail}</a></div>' if mail else ""
         cards.append(f'<li><b>{e(n)}</b><div class="role">{e(role)}</div>{t}{m}</li>')
-    body = f"""<div class="hero"><h1><span>טלפונים חשובים</span><br>יש עם מי לדבר</h1><p>המשרד זמין לכל שאלה: רישום, שיבוץ, הנהלת חשבונות וכל מה שחשוב לכם.</p></div>
+    body = f"""<div class="hero"><h1><span>טלפונים חשובים</span><br>יש עם מי לדבר</h1><p>המשרד זמין לכל שאלה: רישום, שיבוץ, הנהלת חשבונות ועוד.</p></div>
 <section><ul class="cards">{''.join(cards)}</ul></section>
 <section><div class="line"><span>משרד והנהלת חשבונות · שלוחה 0</span><a href="tel:089799009" dir="ltr">08-9799009</a></div></section>
 <section><div class="line"><span>קו ההודעות של הרשת</span><a href="tel:023132532" dir="ltr">02-3132532</a></div></section>"""
