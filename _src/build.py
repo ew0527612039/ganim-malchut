@@ -49,7 +49,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);fo
 @media (max-width:720px){.vals,.ages{grid-template-columns:1fr}.ph{aspect-ratio:4/3;border-radius:20px}}"""
 CROWN = '<svg viewBox="0 0 32 24" aria-hidden="true"><path d="M4 18 2.5 6l7.5 6L16 3l6 9 7.5-6L28 18z" fill="currentColor"/></svg>'
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@700;800&family=Heebo:wght@400;700&display=swap">'
-ICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 64 64\'%3E%3Crect width=\'64\' height=\'64\' rx=\'20\' fill=\'%23FBE1E7\'/%3E%3Cpath d=\'M14 44 L16 22 L25 31 L32 16 L39 31 L48 22 L50 44 Z\' fill=\'%23E0668E\'/%3E%3C/svg%3E">'
+ICON = '<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">'
 e = html.escape
 
 def page(c):
@@ -77,7 +77,7 @@ def page(c):
 <meta name="theme-color" content="#F4F3EE">{ICON}{FONTS}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
-<header><div class="w"><a class="brand" href="/"><i>{CROWN}</i>גני מלכות</a><a class="btn s" href="{reg}">להרשמה</a></div></header>
+<header><div class="w"><a class="brand" href="/"><img src="/img/logo-dark.webp" alt="גני מלכות" width="96" height="40" style="display:block;height:40px;width:auto"></a><a class="btn s" href="{reg}">להרשמה</a></div></header>
 <main class="w">
 <nav class="crumb" aria-label="מיקום"><a href="/">גני מלכות</a> / גנים {e(c['in'])}</nav>
 <div class="hero"><h1><span>גני ילדים לבנות</span><br>{e(c['in'])}</h1><p>{e(c['intro'])}</p>
@@ -95,7 +95,7 @@ def page(c):
 <section><h2>שאלות נפוצות</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)}</section>
 <section><h2>גני מלכות בערים נוספות</h2><ul class="cities">{''.join(f'<li><a href="/{o["slug"]}">גנים {e(o["in"])}</a></li>' for o in others)}</ul></section>
 </main>
-<footer><div class="w">© {datetime.date.today().year} גני מלכות · <a href="https://gmalchut.com">רשת מלכות</a> · <a href="https://maonmalchut.com">מעונות מלכות</a></div></footer>
+<footer><div class="w">© {datetime.date.today().year} גני מלכות · <a href="https://gmalchut.com">רשת מלכות</a> · <a href="https://maonmalchut.com">מעונות מלכות</a><br>מופעלת על ידי קהילה חינוכית קצות החושן (ע״ר), מס׳ עמותה 580428266 · רח׳ קצות החושן 7, מודיעין עילית · <a href="tel:08-9799009" dir="ltr">08-9799009</a> · <a href="mailto:rishumganim27@gmail.com" dir="ltr">rishumganim27@gmail.com</a></div></footer>
 </body></html>
 """
 
