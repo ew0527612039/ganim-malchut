@@ -71,7 +71,9 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 ICON = '<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">'
 e = html.escape
 
-FOOTER_T = '<footer><div class="w">© {year} גני מלכות · <a href="https://gmalchut.com">רשת מלכות</a> · <a href="https://maonmalchut.com">מעונות מלכות</a><br>מופעלת על ידי קהילה חינוכית קצות החושן (ע״ר), מס׳ עמותה 580428266 · רח׳ קצות החושן 7, מודיעין עילית · <a href="tel:08-9799009" dir="ltr">08-9799009</a> · <a href="mailto:rishumganim27@gmail.com" dir="ltr">rishumganim27@gmail.com</a></div></footer>'
+FOOTER_T = '<footer><div class="w">© {year} גני מלכות · <a href="https://gmalchut.com" target="_blank" rel="noopener">רשת מלכות</a> · <a href="https://maonmalchut.com" target="_blank" rel="noopener">מעונות מלכות</a><br>מופעלת על ידי קהילה חינוכית קצות החושן (ע״ר), מס׳ עמותה 580428266 · רח׳ קצות החושן 7, מודיעין עילית · <a href="tel:08-9799009" dir="ltr">08-9799009</a> · <a href="mailto:rishumganim27@gmail.com" dir="ltr">rishumganim27@gmail.com</a></div></footer>'
+
+XLINK = '<script>/* קישורים בין אתרי הרשת נפתחים בכרטיסייה חדשה */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;var u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.host!==location.host&&/(^|\\.)(maonmalchut\\.com|gmalchut\\.com|kal-gan\\.online)$/.test(u.hostname)){e.preventDefault();window.open(u.href,"_blank","noopener")}},true);</script>'
 
 def footer():
     return FOOTER_T.replace("{year}", str(datetime.date.today().year)).replace("</div></footer>", ' · <a href="/phones">טלפונים חשובים</a> · <a href="/reviews">הורים מספרים</a> · <a href="/jobs">מחפשות עבודה</a></div></footer>')
@@ -91,9 +93,9 @@ def page(c):
             {"@type": "ListItem", "position": 1, "name": "גני מלכות", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": f"גנים {c['in']}", "item": url}]},
         {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}]}
-    maon = (f'<section><div class="note"><h2>יש במשפחה גם פעוט?</h2><p>מעונות מלכות פועלים גם {c["in"]}, לגיל 3 חודשים עד 3. ההרשמה למעון נעשית באתר המעונות.</p><a class="btn g" href="https://maonmalchut.com" rel="noopener">לאתר מעונות מלכות</a></div></section>'
+    maon = (f'<section><div class="note"><h2>יש במשפחה גם פעוט?</h2><p>מעונות מלכות פועלים גם {c["in"]}, לגיל 3 חודשים עד 3. ההרשמה למעון נעשית באתר המעונות.</p><a class="btn g" href="https://maonmalchut.com" target="_blank" rel="noopener">לאתר מעונות מלכות</a></div></section>'
             if c["maon"] else
-            '<section><div class="note"><h2>מחפשים מעון לפעוט?</h2><p>מעונות מלכות מקבלים פעוטות מגיל 3 חודשים עד 3. ההרשמה למעון נעשית באתר המעונות.</p><a class="btn g" href="https://maonmalchut.com" rel="noopener">לאתר מעונות מלכות</a></div></section>')
+            '<section><div class="note"><h2>מחפשים מעון לפעוט?</h2><p>מעונות מלכות מקבלים פעוטות מגיל 3 חודשים עד 3. ההרשמה למעון נעשית באתר המעונות.</p><a class="btn g" href="https://maonmalchut.com" target="_blank" rel="noopener">לאתר מעונות מלכות</a></div></section>')
     return f"""<!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{url}">
@@ -120,12 +122,13 @@ def page(c):
 <section><h2>שאלות נפוצות</h2>{''.join(f'<details><summary>{e(q)}</summary><p>{e(a)}</p></details>' for q, a in FAQ)}</section>
 <section><h2>גני מלכות בערים נוספות</h2><ul class="cities">{''.join(f'<li><a href="/{o["slug"]}">גנים {e(o["in"])}</a></li>' for o in others)}</ul></section>
 </main>
-{FOOTER}
+{FOOTER}{XLINK}
 </body></html>
 """
 
 
 SEND = '<script>window.KG_API="https://script.google.com/macros/s/AKfycbx1S1OEbhTtgp_j4PyiEPCTwTtD25FZUO8pmNYHj9z1ZbzAt_0_uW-UImWbz9hH1_UVCg/exec";\nwindow.sendSite=function(payload){return fetch(window.KG_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rpc:"siteMsg",args:[payload]})}).then(function(r){return r.text()}).then(function(x){var j={};try{j=JSON.parse(x)}catch(e){throw new Error("off")}if(j.err==="unknown")throw new Error("off");if(j.err)throw new Error(j.err);return j.ok})};\nwindow.b64file=function(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(f)})};</script>'
+
 
 def shell(slug, title, desc, crumb, body, script=""):
     url = f"{BASE}/{slug}"
@@ -145,7 +148,7 @@ def shell(slug, title, desc, crumb, body, script=""):
 <nav class="crumb" aria-label="מיקום"><a href="/">גני מלכות</a> / {e(crumb)}</nav>
 {body}
 </main>
-{footer()}{script}
+{footer()}{script}{XLINK}
 </body></html>
 """
 
