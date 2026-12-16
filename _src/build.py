@@ -54,6 +54,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);fo
 .quotes li{background:#fff;border-radius:22px;padding:24px 26px;position:relative}.quotes p{margin:0;font-size:19px}.quotes cite{display:block;margin-top:12px;font-style:normal;font-weight:700;color:var(--berry)}
 .empty{background:#fff;border-radius:22px;padding:28px;color:var(--mute)}
 @media (max-width:700px){.cards,.quotes{grid-template-columns:1fr}}
+.fm{background:#fff;border-radius:22px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.fm label{display:block;font-weight:700;font-size:16px}.fm label>input,.fm label>select,.fm label>textarea{display:block;margin-top:6px}.fm label>small{display:block;margin-top:4px}.fm .full{grid-column:1/-1}
+.fm input,.fm select,.fm textarea{font:inherit;font-weight:400;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.fm textarea{min-height:110px;resize:vertical}.fm input:focus,.fm select:focus,.fm textarea:focus{outline:3px solid var(--berryL);border-color:var(--berry)}
+.fm .req{color:var(--berry)}.fm .chk{display:flex;align-items:flex-start;gap:10px;font-weight:400}.fm .chk input{display:inline-block;width:auto;margin-top:5px}
+.fm .msg{grid-column:1/-1;min-height:1.4em;font-weight:700}.fm .msg.bad{color:#b42318}.fm .msg.ok{color:#067647}
+.fm button{grid-column:1/-1;justify-self:start;border:0;cursor:pointer}.fm button[disabled]{opacity:.6;cursor:wait}
+.done{background:#fff;border-radius:22px;padding:28px;font-size:19px}
+@media (max-width:700px){.fm{grid-template-columns:1fr}}
+
 
 @media (max-width:720px){.vals,.ages{grid-template-columns:1fr}.ph{aspect-ratio:4/3;border-radius:20px}}"""
 CROWN = '<svg viewBox="0 0 32 24" aria-hidden="true"><path d="M4 18 2.5 6l7.5 6L16 3l6 9 7.5-6L28 18z" fill="currentColor"/></svg>'
@@ -64,7 +74,7 @@ e = html.escape
 FOOTER_T = '<footer><div class="w">© {year} גני מלכות · <a href="https://gmalchut.com">רשת מלכות</a> · <a href="https://maonmalchut.com">מעונות מלכות</a><br>מופעלת על ידי קהילה חינוכית קצות החושן (ע״ר), מס׳ עמותה 580428266 · רח׳ קצות החושן 7, מודיעין עילית · <a href="tel:08-9799009" dir="ltr">08-9799009</a> · <a href="mailto:rishumganim27@gmail.com" dir="ltr">rishumganim27@gmail.com</a></div></footer>'
 
 def footer():
-    return FOOTER_T.replace("{year}", str(datetime.date.today().year)).replace("</div></footer>", ' · <a href="/phones">טלפונים חשובים</a> · <a href="/reviews">הורים מספרים</a></div></footer>')
+    return FOOTER_T.replace("{year}", str(datetime.date.today().year)).replace("</div></footer>", ' · <a href="/phones">טלפונים חשובים</a> · <a href="/reviews">הורים מספרים</a> · <a href="/jobs">מחפשות עבודה</a></div></footer>')
 
 def page(c):
     FOOTER = footer()
@@ -115,6 +125,8 @@ def page(c):
 """
 
 
+SEND = '<script>window.KG_API="https://script.google.com/macros/s/AKfycbx1S1OEbhTtgp_j4PyiEPCTwTtD25FZUO8pmNYHj9z1ZbzAt_0_uW-UImWbz9hH1_UVCg/exec";\nwindow.sendSite=function(payload){return fetch(window.KG_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rpc:"siteMsg",args:[payload]})}).then(function(r){return r.text()}).then(function(x){var j={};try{j=JSON.parse(x)}catch(e){throw new Error("off")}if(j.err==="unknown")throw new Error("off");if(j.err)throw new Error(j.err);return j.ok})};\nwindow.b64file=function(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(f)})};</script>'
+
 def shell(slug, title, desc, crumb, body, script=""):
     url = f"{BASE}/{slug}"
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -139,9 +151,11 @@ def shell(slug, title, desc, crumb, body, script=""):
 
 PHONES = [  # שם, תפקיד, [(טלפון להצגה, טלפון לחיוג, הערה)], מייל
     ("גילה מלכובסקי", "מנהלת הרשת", [("052-7631213", "0527631213", "")], "g9799009@gmail.com"),
-    ("מילכה וייס", "מנהלת משרד", [("08-9799009", "089799009", "שלוחה 1")], ""),
-    ("אסתי ספטימוס", "רישום ופניות הציבור", [("08-9743041", "089743041", ""), ("08-9799009", "089799009", "שלוחה 0")], "rishumganim27@gmail.com"),
-    ("אתי אלבוים", "אחראית מיפויים, שילוב, השמה ושיח", [("08-9799009", "089799009", "דרך המשרד")], ""),
+    ("מילכה וייס", "מנהלת משרד", [("08-9790742", "089790742", "")], ""),
+    ("אסתי ספטימוס", "רישום ופניות הציבור", [("08-9743041", "089743041", ""), ("08-9799552", "089799552", "")], "rishumganim27@gmail.com"),
+    ("אתי אלבוים", "אחראית מיפויים, שילוב, השמה ושיח", [("052-5321174", "0525321174", "")], ""),
+    ("מלכי גלינסקי", "אחראית מיפוי – בית שמש", [("050-4143950", "0504143950", "")], ""),
+    ("אביגיל קלאנג", "מפקחת – בית שמש", [], "avklang@gmail.com"),
 ]
 
 def phones_page():
@@ -152,25 +166,59 @@ def phones_page():
         cards.append(f'<li><b>{e(n)}</b><div class="role">{e(role)}</div>{t}{m}</li>')
     body = f"""<div class="hero"><h1><span>טלפונים חשובים</span><br>יש עם מי לדבר</h1><p>המשרד זמין לכל שאלה: רישום, שיבוץ, הנהלת חשבונות ועוד.</p></div>
 <section><ul class="cards">{''.join(cards)}</ul></section>
-<section><div class="line"><span>משרד והנהלת חשבונות · שלוחה 0</span><a href="tel:089799009" dir="ltr">08-9799009</a></div></section>
+<section><div class="line"><span>מרכזייה</span><a href="tel:089799009" dir="ltr">08-9799009</a></div></section>
 <section><div class="line"><span>קו ההודעות של הרשת</span><a href="tel:023132532" dir="ltr">02-3132532</a></div></section>"""
-    return shell("phones", "טלפונים חשובים | גני מלכות", "טלפונים חשובים בגני מלכות: הנהלת הרשת, משרד והנהלת חשבונות, רישום ופניות הציבור וקו ההודעות.", "טלפונים חשובים", body)
+    return shell("phones", "טלפונים חשובים | גני מלכות", "טלפונים חשובים בגני מלכות: הנהלת הרשת, המשרד, רישום ופניות הציבור, מיפוי ופיקוח, המרכזייה וקו ההודעות.", "טלפונים חשובים", body)
+
+
+def jobs_page():
+    body = """<div class="hero"><h1><span>רוצה להצטרף לצוות?</span><br>מחפשות עבודה בגני מלכות</h1><p>גננות, סייעות וממלאות מקום – נשמח להכיר. ממלאים את הפרטים ומצרפים קורות חיים, והמשרד יחזור אלייך.</p></div>
+<section><form class="fm" id="jobForm" novalidate>
+<label>שם מלא <span class="req">*</span><input name="name" autocomplete="name" required></label>
+<label>טלפון <span class="req">*</span><input name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" required></label>
+<label>מייל<input name="email" type="email" dir="ltr" autocomplete="email"></label>
+<label>עיר מגורים <span class="req">*</span><input name="city" autocomplete="address-level2" required></label>
+<label>תפקיד מבוקש <span class="req">*</span><select name="role" required><option value="">בחירה…</option><option>גננת</option><option>סייעת</option><option>סייעת שנייה</option><option>ממלאת מקום</option><option>אחר</option></select></label>
+<label>אזור מועדף<select name="area"><option value="">ללא העדפה</option><option>בית שמש</option><option>מודיעין עילית</option><option>אחיסמך</option></select></label>
+<label class="full">ניסיון והשכלה<textarea name="about" placeholder="מקום לימודים, תעודות, ניסיון קודם בגנים"></textarea></label>
+<label class="full">קורות חיים <span class="req">*</span><input name="file" type="file" accept=".pdf,.doc,.docx,image/*" required><small style="font-weight:400;color:var(--mute)">PDF, Word או תמונה · עד 5MB</small></label>
+<div class="msg" id="jobMsg" role="alert"></div>
+<button class="btn" type="submit">שליחת הפרטים</button>
+</form><div class="done" id="jobDone" hidden>הפרטים התקבלו – תודה! המשרד יחזור אלייך בהקדם.</div></section>"""
+    script = SEND + r"""<script>(function(){var f=document.getElementById("jobForm"),m=document.getElementById("jobMsg");f.addEventListener("submit",async function(ev){ev.preventDefault();m.className="msg";var d=new FormData(f),fl=d.get("file"),err="";
+if(!String(d.get("name")).trim())err="נא למלא שם מלא";else if(!/^0\d{8,9}$/.test(String(d.get("phone")).replace(/\D/g,"")))err="מספר הטלפון אינו תקין";else if(!String(d.get("city")).trim())err="נא למלא עיר מגורים";else if(!d.get("role"))err="נא לבחור תפקיד";else if(!fl||!fl.size)err="נא לצרף קורות חיים";else if(fl.size>5*1024*1024)err="הקובץ גדול מדי (עד 5MB)";
+if(err){m.textContent=err;m.classList.add("bad");return}var b=f.querySelector("button");b.disabled=true;m.textContent="שולחים…";
+try{await sendSite({kind:"job",name:d.get("name"),phone:d.get("phone"),email:d.get("email"),city:d.get("city"),role:d.get("role"),area:d.get("area"),about:d.get("about"),file:{name:fl.name,mime:fl.type||"application/octet-stream",b64:await b64file(fl)}});f.hidden=true;document.getElementById("jobDone").hidden=false}
+catch(x){b.disabled=false;m.classList.add("bad");m.innerHTML=x.message==="off"||x.message==="Failed to fetch"?'כרגע אפשר לשלוח קורות חיים במייל: <a href="mailto:g9799009@gmail.com?subject=קורות חיים" dir="ltr">g9799009@gmail.com</a>':x.message}})})();</script>"""
+    return shell("jobs", "דרושות לגני מלכות – גננות וסייעות | גני מלכות", "מחפשות עבודה בגן? גני מלכות מגייסים גננות, סייעות וממלאות מקום בבית שמש, מודיעין עילית ואחיסמך. שולחים פרטים וקורות חיים באתר.", "מחפשות עבודה", body, script)
 
 def reviews_page():
     body = """<div class="hero"><h1><span>הורים מספרים</span><br>על גני מלכות</h1><p>מה אומרים ההורים שהבנות שלהם כבר בגנים שלנו.</p></div>
 <section><ul class="quotes" id="quotes"></ul><div class="empty" id="qEmpty" hidden>חוות הדעת של ההורים יעלו כאן בקרוב.</div></section>
+<section><h2>רוצים לספר גם?</h2><form class="fm" id="revForm" novalidate>
+<label>שם (כפי שיופיע באתר) <span class="req">*</span><input name="name" placeholder="למשל: משפחת כהן"></label>
+<label>גן / עיר<input name="place" placeholder="למשל: בית שמש"></label>
+<label class="full">חוות הדעת <span class="req">*</span><textarea name="text"></textarea></label>
+<label>טלפון (לא יפורסם)<input name="phone" type="tel" inputmode="tel" dir="ltr"></label>
+<label>מייל (לא יפורסם)<input name="email" type="email" dir="ltr"></label>
+<label class="full chk"><input type="checkbox" name="consent" value="1"> מאשרים לפרסם את חוות הדעת באתר עם השם שכתבנו</label>
+<div class="msg" id="revMsg" role="alert"></div><button class="btn" type="submit">שליחה</button></form>
+<div class="done" id="revDone" hidden>תודה רבה! חוות הדעת התקבלה, ותעלה לאתר אחרי אישור המשרד.</div></section>
 <section><p><a class="btn" href="/#register">להרשמה לשנת הלימודים</a></p></section>"""
     script = """<script>window.KG_API="https://script.google.com/macros/s/AKfycbx1S1OEbhTtgp_j4PyiEPCTwTtD25FZUO8pmNYHj9z1ZbzAt_0_uW-UImWbz9hH1_UVCg/exec";
 (function(){var ul=document.getElementById("quotes"),em=document.getElementById("qEmpty"),esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 fetch(window.KG_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rpc:"regInfo",args:[]})}).then(function(r){return r.text()}).then(function(x){var o=JSON.parse(x).ok||{},t=((o.texts||{}).reviews||"").split(/\\n+/).map(function(l){return l.split("|").map(function(v){return v.trim()})}).filter(function(q){return q[0]});
 if(!t.length){em.hidden=false;return}ul.innerHTML=t.map(function(q){return"<li><p>״"+esc(q[0])+"״</p>"+(q[1]?"<cite>"+esc(q[1])+"</cite>":"")+"</li>"}).join("")}).catch(function(){em.hidden=false})})();</script>"""
+    script = SEND + script + r"""<script>(function(){var f=document.getElementById("revForm"),m=document.getElementById("revMsg");f.addEventListener("submit",async function(ev){ev.preventDefault();m.className="msg";var d=new FormData(f),err="";if(!String(d.get("name")).trim())err="נא למלא שם";else if(String(d.get("text")).trim().length<10)err="נא לכתוב כמה מילים";if(err){m.textContent=err;m.classList.add("bad");return}var b=f.querySelector("button");b.disabled=true;m.textContent="שולחים…";
+try{await sendSite({kind:"review",name:d.get("name"),place:d.get("place"),text:d.get("text"),phone:d.get("phone"),email:d.get("email"),consent:!!d.get("consent")});f.hidden=true;document.getElementById("revDone").hidden=false}catch(x){b.disabled=false;m.classList.add("bad");m.innerHTML=x.message==="off"||x.message==="Failed to fetch"?'כרגע אפשר לשלוח את חוות הדעת במייל: <a href="mailto:rishumganim27@gmail.com?subject=חוות דעת" dir="ltr">rishumganim27@gmail.com</a>':x.message}})})();</script>"""
     return shell("reviews", "הורים מספרים | גני מלכות", "חוות דעת של הורים על גני מלכות – גני ילדות לבנות בחינוך חרדי בבית שמש, מודיעין עילית ואחיסמך.", "הורים מספרים", body, script)
 
 for c in CITIES:
     open(os.path.join(ROOT, c["slug"] + ".html"), "w").write(page(c))
 open(os.path.join(ROOT, "phones.html"), "w").write(phones_page())
 open(os.path.join(ROOT, "reviews.html"), "w").write(reviews_page())
-urls = [BASE + "/"] + [f"{BASE}/{c['slug']}" for c in CITIES] + [BASE + "/phones", BASE + "/reviews"]
+open(os.path.join(ROOT, "jobs.html"), "w").write(jobs_page())
+urls = [BASE + "/"] + [f"{BASE}/{c['slug']}" for c in CITIES] + [BASE + "/phones", BASE + "/reviews", BASE + "/jobs"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
 print("built", len(CITIES), "city pages")

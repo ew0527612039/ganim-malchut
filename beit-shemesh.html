@@ -37,6 +37,16 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);fo
 .quotes li{background:#fff;border-radius:22px;padding:24px 26px;position:relative}.quotes p{margin:0;font-size:19px}.quotes cite{display:block;margin-top:12px;font-style:normal;font-weight:700;color:var(--berry)}
 .empty{background:#fff;border-radius:22px;padding:28px;color:var(--mute)}
 @media (max-width:700px){.cards,.quotes{grid-template-columns:1fr}}
+.fm{background:#fff;border-radius:22px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.fm label{display:block;font-weight:700;font-size:16px}.fm label>input,.fm label>select,.fm label>textarea{display:block;margin-top:6px}.fm label>small{display:block;margin-top:4px}.fm .full{grid-column:1/-1}
+.fm input,.fm select,.fm textarea{font:inherit;font-weight:400;font-size:17px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.fm textarea{min-height:110px;resize:vertical}.fm input:focus,.fm select:focus,.fm textarea:focus{outline:3px solid var(--berryL);border-color:var(--berry)}
+.fm .req{color:var(--berry)}.fm .chk{display:flex;align-items:flex-start;gap:10px;font-weight:400}.fm .chk input{display:inline-block;width:auto;margin-top:5px}
+.fm .msg{grid-column:1/-1;min-height:1.4em;font-weight:700}.fm .msg.bad{color:#b42318}.fm .msg.ok{color:#067647}
+.fm button{grid-column:1/-1;justify-self:start;border:0;cursor:pointer}.fm button[disabled]{opacity:.6;cursor:wait}
+.done{background:#fff;border-radius:22px;padding:28px;font-size:19px}
+@media (max-width:700px){.fm{grid-template-columns:1fr}}
+
 
 @media (max-width:720px){.vals,.ages{grid-template-columns:1fr}.ph{aspect-ratio:4/3;border-radius:20px}}</style></head><body>
 <header><div class="w"><a class="brand" href="/"><img src="/img/logo-dark.webp" alt="גני מלכות" width="96" height="40" style="display:block;height:40px;width:auto"></a><a class="btn s" href="/?city=בית שמש#register">להרשמה</a></div></header>
@@ -57,5 +67,5 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mute);fo
 <section><h2>שאלות נפוצות</h2><details><summary>לאילו גילאים מיועדים הגנים?</summary><p>לבנות בגילאי 3 עד 6: טרום טרום חובה, טרום חובה וחובה. לגיל 3 חודשים עד 3 יש את מעונות מלכות.</p></details><details><summary>איך נרשמים?</summary><p>ממלאים את טופס ההרשמה באתר עם פרטי הילדה וההורים. אחרי השליחה מגיע מייל עם קישור להשלמת הפרטים ולבדיקת מצב הבקשה.</p></details><details><summary>מתי נדע לאיזה גן שובצנו?</summary><p>אחרי השלמת הפרטים המשרד משבץ לגן המתאים ושולח אישור במייל. בכל רגע אפשר לבדוק את מצב הבקשה בקישור האישי.</p></details></section>
 <section><h2>גני מלכות בערים נוספות</h2><ul class="cities"><li><a href="/modiin-illit">גנים במודיעין עילית</a></li><li><a href="/ahisamach">גנים באחיסמך</a></li></ul></section>
 </main>
-<footer><div class="w">© 2026 גני מלכות · <a href="https://gmalchut.com">רשת מלכות</a> · <a href="https://maonmalchut.com">מעונות מלכות</a><br>מופעלת על ידי קהילה חינוכית קצות החושן (ע״ר), מס׳ עמותה 580428266 · רח׳ קצות החושן 7, מודיעין עילית · <a href="tel:08-9799009" dir="ltr">08-9799009</a> · <a href="mailto:rishumganim27@gmail.com" dir="ltr">rishumganim27@gmail.com</a> · <a href="/phones">טלפונים חשובים</a> · <a href="/reviews">הורים מספרים</a></div></footer>
+<footer><div class="w">© 2026 גני מלכות · <a href="https://gmalchut.com">רשת מלכות</a> · <a href="https://maonmalchut.com">מעונות מלכות</a><br>מופעלת על ידי קהילה חינוכית קצות החושן (ע״ר), מס׳ עמותה 580428266 · רח׳ קצות החושן 7, מודיעין עילית · <a href="tel:08-9799009" dir="ltr">08-9799009</a> · <a href="mailto:rishumganim27@gmail.com" dir="ltr">rishumganim27@gmail.com</a> · <a href="/phones">טלפונים חשובים</a> · <a href="/reviews">הורים מספרים</a> · <a href="/jobs">מחפשות עבודה</a></div></footer>
 </body></html>
