@@ -71,12 +71,13 @@ FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="p
 ICON = '<link rel="icon" type="image/png" href="/img/favicon.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">'
 e = html.escape
 
+MAILFIX = '\n<!-- mailfix -->\n' + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mailfix.html'), encoding='utf-8').read().strip()
 FOOTER_T = '<footer><div class="w">© {year} גני מלכות · <a href="https://gmalchut.com" target="_blank" rel="noopener">רשת מלכות</a> · <a href="https://maonmalchut.com" target="_blank" rel="noopener">מעונות מלכות</a><br>מופעלת על ידי קהילה חינוכית קצות החושן (ע״ר), מס׳ עמותה 580428266 · רח׳ קצות החושן 7, מודיעין עילית · <a href="tel:08-9799009" dir="ltr">08-9799009</a> · <a href="mailto:rishumganim27@gmail.com" dir="ltr">rishumganim27@gmail.com</a></div></footer>'
 
 XLINK = '<script>/* קישורים בין אתרי הרשת נפתחים בכרטיסייה חדשה */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;var u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.host!==location.host&&/(^|\\.)(maonmalchut\\.com|gmalchut\\.com|kal-gan\\.online)$/.test(u.hostname)){e.preventDefault();window.open(u.href,"_blank","noopener")}},true);</script>'
 
 def footer():
-    return FOOTER_T.replace("{year}", str(datetime.date.today().year)).replace("</div></footer>", ' · <a href="/phones">טלפונים חשובים</a> · <a href="/reviews">הורים מספרים</a> · <a href="/jobs">מחפשות עבודה</a></div></footer>')
+    return FOOTER_T.replace("{year}", str(datetime.date.today().year)).replace("</div></footer>", ' · <a href="/phones">טלפונים חשובים</a> · <a href="/reviews">הורים מספרים</a> · <a href="/jobs">מחפשות עבודה</a></div></footer>') + MAILFIX
 
 def page(c):
     FOOTER = footer()
