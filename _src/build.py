@@ -81,7 +81,7 @@ FOOTER_T = '<footer><div class="w">© {year} גני מלכות · <a href="https
 XLINK = '<script>/* קישורים בין אתרי הרשת נפתחים בכרטיסייה חדשה */document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey)return;var u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.host!==location.host&&/(^|\\.)(maonmalchut\\.com|gmalchut\\.com|kal-gan\\.online)$/.test(u.hostname)){e.preventDefault();window.open(u.href,"_blank","noopener")}},true);</script>'
 
 def footer():
-    return FOOTER_T.replace("{year}", str(datetime.date.today().year)).replace("</div></footer>", ' · <a href="/phones">טלפונים חשובים</a> · <a href="/reviews">הורים מספרים</a> · <a href="/jobs">מחפשות עבודה</a></div></footer>') + MAILFIX
+    return FOOTER_T.replace("{year}", str(datetime.date.today().year)).replace("</div></footer>", ' · <a href="/phones">טלפונים חשובים</a> · <a href="/reviews">הורים מספרים</a> · <a href="/updates">עדכונים מהגנים</a> · <a href="/corner">פינת הבנות וההורים</a> · <a href="/jobs">הצטרפי לצוות גני מלכות</a></div></footer>') + MAILFIX
 
 def page(c):
     FOOTER = footer()
@@ -182,7 +182,7 @@ def phones_page():
 def updates_page():
     body = """<div class="hero"><h1><span>עדכונים מהגנים</span><br>מה חדש אצלנו</h1><p>חגים, פעילויות ואירועים מהגנים של הרשת.</p></div>
 <section><div class="tabs" id="cityTabs" role="group" aria-label="סינון לפי עיר"></div><ul class="upd" id="upd"></ul><div class="empty" id="updEmpty" hidden>בקרוב יעלו כאן עדכונים מהגנים.</div></section>"""
-    script = """<script>(async function(){var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};var d={items:[]};try{d=await (await fetch("/data/updates.json",{cache:"no-store"})).json()}catch(x){}
+    script = """<script>(async function(){var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};var P=null;try{P=(await (await fetch("https://script.google.com/macros/s/AKfycbx1S1OEbhTtgp_j4PyiEPCTwTtD25FZUO8pmNYHj9z1ZbzAt_0_uW-UImWbz9hH1_UVCg/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rpc:"sitePub",args:["ganim"]})})).json()).ok}catch(x){}var d={items:(P&&P.updates)||[]};if(!d.items.length){try{d=await (await fetch("/data/updates.json",{cache:"no-store"})).json()}catch(x){}}
 var items=(d.items||[]).filter(function(i){return i&&i.title&&i.hidden!==true}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
 var cities=["הכל"].concat(items.map(function(i){return i.city}).filter(function(c,k,a){return c&&a.indexOf(c)===k}));var cur="הכל";
 function fmt(s){try{return new Date(s).toLocaleDateString("he-IL",{day:"numeric",month:"long",year:"numeric"})}catch(x){return s}}
@@ -196,8 +196,8 @@ draw()})();</script>"""
 def corner_page():
     body = """<div class="hero"><h1><span>פינת הבנות וההורים</span><br>שירים, דפים וקבצים</h1><p>שירי הגן, דפי צביעה ומידע שימושי, לשמוע ולהוריד בבית.</p></div>
 <section><div class="tabs" id="aud" role="group" aria-label="למי"><button type="button" aria-pressed="true" data-a="girls">לבנות</button><button type="button" aria-pressed="false" data-a="parents">להורים</button></div><div id="lib"></div><div class="empty" id="libEmpty" hidden>בקרוב יעלו כאן שירים וקבצים.</div></section>"""
-    script = """<script>(async function(){var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};var d={sections:[]};try{d=await (await fetch("/data/corner.json",{cache:"no-store"})).json()}catch(x){}
-var aud="girls";function item(i){var f=e(i.file||i.url||"");var a=i.type==="audio"?'<audio controls preload="none" src="'+f+'"></audio>':i.type==="video"?'<a class="btn s" href="'+f+'">לצפייה</a>':i.type==="link"?'<a class="btn s" href="'+f+'">פתיחה</a>':'<a class="btn s" href="'+f+'" download>הורדה</a>';return '<li><b>'+e(i.title)+(i.note?'<br><small style="font-weight:400;color:var(--mute)">'+e(i.note)+'</small>':"")+'</b>'+a+'</li>'}
+    script = """<script>(async function(){var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};var P=null;try{P=(await (await fetch("https://script.google.com/macros/s/AKfycbx1S1OEbhTtgp_j4PyiEPCTwTtD25FZUO8pmNYHj9z1ZbzAt_0_uW-UImWbz9hH1_UVCg/exec",{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rpc:"sitePub",args:["ganim"]})})).json()).ok}catch(x){}var d=(P&&P.corner)||{sections:[]};if(!(d.sections||[]).some(function(s){return (s.items||[]).length})){try{d=await (await fetch("/data/corner.json",{cache:"no-store"})).json()}catch(x){}}
+var aud="girls";function item(i){var f=e(i.file||i.url||"");var a=i.type==="audio"?'<audio controls preload="none" src="'+f+'"></audio>':i.type==="video"?'<a class="btn s" href="'+f+'">לצפייה</a>':i.type==="link"?'<a class="btn s" href="'+f+'" target="_blank" rel="noopener">פתיחה</a>':i.type==="image"?'<a href="'+f+'" target="_blank" rel="noopener"><img src="'+f+'" alt="'+e(i.title)+'" loading="lazy" style="width:96px;height:72px;object-fit:cover;border-radius:10px"></a>':'<a class="btn s" href="'+f+'" download>הורדה</a>';return '<li><b>'+e(i.title)+(i.note?'<br><small style="font-weight:400;color:var(--mute)">'+e(i.note)+'</small>':"")+'</b>'+a+'</li>'}
 function draw(){var secs=(d.sections||[]).filter(function(s){return s&&(s.for||"girls")===aud}).map(function(s){var it=(s.items||[]).filter(function(i){return i&&i.title&&(i.file||i.url)&&i.hidden!==true});return it.length?'<h2 style="font-size:22px;margin:22px 0 10px">'+e(s.title)+'</h2><ul class="lib">'+it.map(item).join("")+'</ul>':""}).join("");
 document.getElementById("lib").innerHTML=secs;document.getElementById("libEmpty").hidden=!!secs}
 document.querySelectorAll("#aud button").forEach(function(b){b.onclick=function(){aud=b.dataset.a;document.querySelectorAll("#aud button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()}});draw()})();</script>"""
@@ -205,7 +205,7 @@ document.querySelectorAll("#aud button").forEach(function(b){b.onclick=function(
 
 
 def jobs_page():
-    body = """<div class="hero"><h1><span>רוצה להצטרף לצוות?</span><br>מחפשות עבודה בגני מלכות</h1><p>גננות, סייעות וממלאות מקום – נשמח להכיר. ממלאים את הפרטים ומצרפים קורות חיים, והמשרד יחזור אלייך.</p></div>
+    body = """<div class="hero"><h1><span>מעוניינת להצטרף לצוות המנצח שלנו?</span><br>בואי לגדול איתנו בגני מלכות</h1><p>גננת? סייעת? ממלאת מקום? נשמח להכיר אותך!<br>מלאי את הפרטים וצרפי קורות חיים.<br>כל פנייה נבדקת אישית, והמשרד יחזור אלייך בהקדם.</p></div>
 <section><form class="fm" id="jobForm" novalidate>
 <label>שם מלא <span class="req">*</span><input name="name" autocomplete="name" required></label>
 <label>טלפון <span class="req">*</span><input name="phone" type="tel" inputmode="tel" dir="ltr" autocomplete="tel" required></label>
