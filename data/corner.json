@@ -1,0 +1,23 @@
+{
+  "_הסבר": "for = girls (לבנות) או parents (להורים). כל פריט: title, type = audio | pdf | video | link, file (נתיב בתיקיית files) או url, note, ו-hidden:true להסתרה",
+  "sections": [
+    {
+      "id": "songs",
+      "title": "שירי הגן",
+      "for": "girls",
+      "items": []
+    },
+    {
+      "id": "color",
+      "title": "דפי צביעה ויצירה",
+      "for": "girls",
+      "items": []
+    },
+    {
+      "id": "parents-files",
+      "title": "קבצים ומידע להורים",
+      "for": "parents",
+      "items": []
+    }
+  ]
+}

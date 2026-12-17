@@ -22,7 +22,11 @@ FAQ = [
 VALUES = [("צוות מסור", "גננות מסורות ומקצועיות, בהדרכה פדגוגית צמודה."),
           ("התנסות ומשחק", "מרכזי למידה, פינות סוציו־דרמטיות מאובזרות, משחקי תנועה ומשחקים דידקטיים."),
           ("חוויה ושמחה", "פעילות חברתית ענפה: ריתמיקה, מסיבות וחוויות מיוחדות.")]
-CSS = """:root{--ink:#0A1322;--mute:#55627A;--paper:#F4F3EE;--berry:#C92A62;--berryL:#FBE4EC;--line:rgba(10,19,34,.10)}
+CSS = """.back{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;min-height:40px;padding:0 14px;margin-inline-start:14px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;margin-inline-end:auto}.back:hover{border-color:var(--ink)}.w:has(>.back){gap:12px}
+.upd{display:grid;gap:16px;padding:0;list-style:none}.upd li{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}.upd .meta{color:var(--mute);font-size:14px;margin-bottom:6px}.upd img{width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-top:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.tabs[hidden]{display:none}.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:inherit;font-weight:700;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.lib{display:grid;gap:12px;padding:0;list-style:none}.lib li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}.lib li b{flex:1 1 220px}.lib audio{width:min(320px,100%)}.empty{background:#fff;border:1px dashed var(--line);border-radius:18px;padding:28px;text-align:center;color:var(--mute)}.empty[hidden]{display:none}
+:root{--ink:#0A1322;--mute:#55627A;--paper:#F4F3EE;--berry:#C92A62;--berryL:#FBE4EC;--line:rgba(10,19,34,.10)}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font-family:Heebo,system-ui,sans-serif;font-size:18px;line-height:1.7}
 a{color:var(--berry)}h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.15;margin:0}
 .w{max-width:960px;margin:0 auto;padding:0 20px}
@@ -105,7 +109,7 @@ def page(c):
 <meta name="theme-color" content="#F4F3EE">{ICON}{FONTS}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
-<header><div class="w"><a class="brand" href="/"><img src="/img/logo-dark.webp" alt="גני מלכות" width="96" height="40" style="display:block;height:40px;width:auto"></a><a class="btn s" href="{reg}">להרשמה</a></div></header>
+<header><div class="w"><a class="brand" href="/"><img src="/img/logo-dark.webp" alt="גני מלכות" width="96" height="40" style="display:block;height:40px;width:auto"></a><a class="back" href="/" onclick="try{{var r=document.referrer&&new URL(document.referrer);if(r&&/(^|\\.)(gmalchut\\.com|kal-gan\\.online|maonmalchut\\.com)$/.test(r.hostname)&&history.length>1){{history.back();return false}}}}catch(x){{}}">→ חזרה לאתר</a><a class="btn s" href="{reg}">להרשמה</a></div></header>
 <main class="w">
 <nav class="crumb" aria-label="מיקום"><a href="/">גני מלכות</a> / גנים {e(c['in'])}</nav>
 <div class="hero"><h1><span>גני ילדים לבנות</span><br>{e(c['in'])}</h1><p>{e(c['intro'])}</p>
@@ -131,7 +135,7 @@ def page(c):
 SEND = '<script>window.KG_API="https://script.google.com/macros/s/AKfycbx1S1OEbhTtgp_j4PyiEPCTwTtD25FZUO8pmNYHj9z1ZbzAt_0_uW-UImWbz9hH1_UVCg/exec";\nwindow.sendSite=function(payload){return fetch(window.KG_API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({rpc:"siteMsg",args:[payload]})}).then(function(r){return r.text()}).then(function(x){var j={};try{j=JSON.parse(x)}catch(e){throw new Error("off")}if(j.err==="unknown")throw new Error("off");if(j.err)throw new Error(j.err);return j.ok})};\nwindow.b64file=function(f){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1])};r.onerror=rej;r.readAsDataURL(f)})};</script>'
 
 
-def shell(slug, title, desc, crumb, body, script=""):
+def shell(slug, title, desc, crumb, body, script="", noindex=False):
     url = f"{BASE}/{slug}"
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "גני מלכות", "item": BASE + "/"},
@@ -143,8 +147,8 @@ def shell(slug, title, desc, crumb, body, script=""):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/img/room.jpg">
 <meta name="theme-color" content="#F4F3EE">{ICON}{FONTS}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
-<style>{CSS}</style></head><body>
-<header><div class="w"><a class="brand" href="/"><img src="/img/logo-dark.webp" alt="גני מלכות" width="96" height="40" style="display:block;height:40px;width:auto"></a><a class="btn s" href="/#register">להרשמה</a></div></header>
+{'<meta name="robots" content="noindex,follow">' if noindex else ""}<style>{CSS}</style></head><body>
+<header><div class="w"><a class="brand" href="/"><img src="/img/logo-dark.webp" alt="גני מלכות" width="96" height="40" style="display:block;height:40px;width:auto"></a><a class="back" href="/" onclick="try{{var r=document.referrer&&new URL(document.referrer);if(r&&/(^|\\.)(gmalchut\\.com|kal-gan\\.online|maonmalchut\\.com)$/.test(r.hostname)&&history.length>1){{history.back();return false}}}}catch(x){{}}">→ חזרה לאתר</a><a class="btn s" href="/#register">להרשמה</a></div></header>
 <main class="w">
 <nav class="crumb" aria-label="מיקום"><a href="/">גני מלכות</a> / {e(crumb)}</nav>
 {body}
@@ -173,6 +177,31 @@ def phones_page():
 <section><div class="line"><span>מרכזייה</span><a href="tel:089799009" dir="ltr">08-9799009</a></div></section>
 <section><div class="line"><span>קו ההודעות של הרשת</span><a href="tel:023132532" dir="ltr">02-3132532</a></div></section>"""
     return shell("phones", "טלפונים חשובים | גני מלכות", "טלפונים חשובים בגני מלכות: הנהלת הרשת, המשרד, רישום ופניות הציבור, מיפוי ופיקוח, המרכזייה וקו ההודעות.", "טלפונים חשובים", body)
+
+
+def updates_page():
+    body = """<div class="hero"><h1><span>עדכונים מהגנים</span><br>מה חדש אצלנו</h1><p>חגים, פעילויות ואירועים מהגנים של הרשת.</p></div>
+<section><div class="tabs" id="cityTabs" role="group" aria-label="סינון לפי עיר"></div><ul class="upd" id="upd"></ul><div class="empty" id="updEmpty" hidden>בקרוב יעלו כאן עדכונים מהגנים.</div></section>"""
+    script = """<script>(async function(){var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};var d={items:[]};try{d=await (await fetch("/data/updates.json",{cache:"no-store"})).json()}catch(x){}
+var items=(d.items||[]).filter(function(i){return i&&i.title&&i.hidden!==true}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))});
+var cities=["הכל"].concat(items.map(function(i){return i.city}).filter(function(c,k,a){return c&&a.indexOf(c)===k}));var cur="הכל";
+function fmt(s){try{return new Date(s).toLocaleDateString("he-IL",{day:"numeric",month:"long",year:"numeric"})}catch(x){return s}}
+function draw(){var l=items.filter(function(i){return cur==="הכל"||i.city===cur});document.getElementById("updEmpty").hidden=l.length>0;
+document.getElementById("upd").innerHTML=l.map(function(i){return '<li><div class="meta">'+e(fmt(i.date))+(i.city?" · "+e(i.city):"")+(i.garden?" · "+e(i.garden):"")+'</div><h2 style="margin:0 0 6px;font-size:21px">'+e(i.title)+'</h2>'+(i.text?'<p style="margin:0;white-space:pre-line">'+e(i.text)+'</p>':"")+(i.image?'<img src="'+e(i.image)+'" alt="'+e(i.image_alt||i.title)+'" loading="lazy">':"")+(i.link?'<p style="margin:10px 0 0"><a href="'+e(i.link)+'">לפרטים נוספים</a></p>':"")+'</li>'}).join("");
+var t=document.getElementById("cityTabs");t.hidden=cities.length<3;t.innerHTML=cities.map(function(c){return '<button type="button" aria-pressed="'+(c===cur)+'" data-c="'+e(c)+'">'+e(c)+'</button>'}).join("");t.querySelectorAll("button").forEach(function(b){b.onclick=function(){cur=b.dataset.c;draw()}})}
+draw()})();</script>"""
+    return shell("updates", "עדכונים מהגנים | גני מלכות", "עדכונים, חגים ופעילויות מהגנים של רשת גני מלכות.", "עדכונים מהגנים", body, script, noindex=True)
+
+
+def corner_page():
+    body = """<div class="hero"><h1><span>פינת הבנות וההורים</span><br>שירים, דפים וקבצים</h1><p>שירי הגן, דפי צביעה ומידע שימושי, לשמוע ולהוריד בבית.</p></div>
+<section><div class="tabs" id="aud" role="group" aria-label="למי"><button type="button" aria-pressed="true" data-a="girls">לבנות</button><button type="button" aria-pressed="false" data-a="parents">להורים</button></div><div id="lib"></div><div class="empty" id="libEmpty" hidden>בקרוב יעלו כאן שירים וקבצים.</div></section>"""
+    script = """<script>(async function(){var e=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};var d={sections:[]};try{d=await (await fetch("/data/corner.json",{cache:"no-store"})).json()}catch(x){}
+var aud="girls";function item(i){var f=e(i.file||i.url||"");var a=i.type==="audio"?'<audio controls preload="none" src="'+f+'"></audio>':i.type==="video"?'<a class="btn s" href="'+f+'">לצפייה</a>':i.type==="link"?'<a class="btn s" href="'+f+'">פתיחה</a>':'<a class="btn s" href="'+f+'" download>הורדה</a>';return '<li><b>'+e(i.title)+(i.note?'<br><small style="font-weight:400;color:var(--mute)">'+e(i.note)+'</small>':"")+'</b>'+a+'</li>'}
+function draw(){var secs=(d.sections||[]).filter(function(s){return s&&(s.for||"girls")===aud}).map(function(s){var it=(s.items||[]).filter(function(i){return i&&i.title&&(i.file||i.url)&&i.hidden!==true});return it.length?'<h2 style="font-size:22px;margin:22px 0 10px">'+e(s.title)+'</h2><ul class="lib">'+it.map(item).join("")+'</ul>':""}).join("");
+document.getElementById("lib").innerHTML=secs;document.getElementById("libEmpty").hidden=!!secs}
+document.querySelectorAll("#aud button").forEach(function(b){b.onclick=function(){aud=b.dataset.a;document.querySelectorAll("#aud button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});draw()}});draw()})();</script>"""
+    return shell("corner", "פינת הבנות וההורים | גני מלכות", "שירי הגן, דפים להורדה ומידע להורים בגני מלכות.", "פינת הבנות וההורים", body, script, noindex=True)
 
 
 def jobs_page():
@@ -222,6 +251,8 @@ for c in CITIES:
 open(os.path.join(ROOT, "phones.html"), "w").write(phones_page())
 open(os.path.join(ROOT, "reviews.html"), "w").write(reviews_page())
 open(os.path.join(ROOT, "jobs.html"), "w").write(jobs_page())
+open(os.path.join(ROOT, "updates.html"), "w").write(updates_page())
+open(os.path.join(ROOT, "corner.html"), "w").write(corner_page())
 urls = [BASE + "/"] + [f"{BASE}/{c['slug']}" for c in CITIES] + [BASE + "/phones", BASE + "/reviews", BASE + "/jobs"]
 open(os.path.join(ROOT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
