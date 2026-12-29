@@ -109,7 +109,7 @@ def page(c):
 <meta name="theme-color" content="#F4F3EE">{ICON}{FONTS}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style></head><body>
-<header><div class="w"><a class="brand" href="/"><img src="/img/logo-dark.webp" alt="גני מלכות" width="96" height="40" style="display:block;height:40px;width:auto"></a><a class="back" href="/" onclick="try{{var r=document.referrer&&new URL(document.referrer);if(r&&/(^|\\.)(gmalchut\\.com|kal-gan\\.online|maonmalchut\\.com)$/.test(r.hostname)&&history.length>1){{history.back();return false}}}}catch(x){{}}">→ חזרה לאתר</a><a class="btn s" href="{reg}">להרשמה</a></div></header>
+<header><div class="w"><a class="brand" href="/"><img src="/img/logo-dark.png" alt="גני מלכות" width="96" height="40" style="display:block;height:40px;width:auto"></a><a class="back" href="/" onclick="try{{var r=document.referrer&&new URL(document.referrer);if(r&&/(^|\\.)(gmalchut\\.com|kal-gan\\.online|maonmalchut\\.com)$/.test(r.hostname)&&history.length>1){{history.back();return false}}}}catch(x){{}}">→ חזרה לאתר</a><a class="btn s" href="{reg}">להרשמה</a></div></header>
 <main class="w">
 <nav class="crumb" aria-label="מיקום"><a href="/">גני מלכות</a> / גנים {e(c['in'])}</nav>
 <div class="hero"><h1><span>גני ילדים לבנות</span><br>{e(c['in'])}</h1><p>{e(c['intro'])}</p>
@@ -148,7 +148,7 @@ def shell(slug, title, desc, crumb, body, script="", noindex=False):
 <meta name="theme-color" content="#F4F3EE">{ICON}{FONTS}
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 {'<meta name="robots" content="noindex,follow">' if noindex else ""}<style>{CSS}</style></head><body>
-<header><div class="w"><a class="brand" href="/"><img src="/img/logo-dark.webp" alt="גני מלכות" width="96" height="40" style="display:block;height:40px;width:auto"></a><a class="back" href="/" onclick="try{{var r=document.referrer&&new URL(document.referrer);if(r&&/(^|\\.)(gmalchut\\.com|kal-gan\\.online|maonmalchut\\.com)$/.test(r.hostname)&&history.length>1){{history.back();return false}}}}catch(x){{}}">→ חזרה לאתר</a><a class="btn s" href="/#register">להרשמה</a></div></header>
+<header><div class="w"><a class="brand" href="/"><img src="/img/logo-dark.png" alt="גני מלכות" width="96" height="40" style="display:block;height:40px;width:auto"></a><a class="back" href="/" onclick="try{{var r=document.referrer&&new URL(document.referrer);if(r&&/(^|\\.)(gmalchut\\.com|kal-gan\\.online|maonmalchut\\.com)$/.test(r.hostname)&&history.length>1){{history.back();return false}}}}catch(x){{}}">→ חזרה לאתר</a><a class="btn s" href="/#register">להרשמה</a></div></header>
 <main class="w">
 <nav class="crumb" aria-label="מיקום"><a href="/">גני מלכות</a> / {e(crumb)}</nav>
 {body}
